@@ -1,0 +1,106 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid black;
+  background: white;
+}
+
+button.active {
+  background: black;
+  color: white;
+}
+
+canvas {
+  border: 2px solid black;
+  cursor: crosshair;
+}
+.topbar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 10px;
+}
+
+.usersBox {
+  border: 1px solid black;
+  padding: 10px;
+  width: 200px;
+  text-align: left;
+  background: #f9f9f9;
+}
+
+.usersBox h4 {
+  margin: 0 0 8px 0;
+}
+
+#usersList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#usersList li {
+  margin: 5px 0;
+  font-size: 14px;
+}
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid black;
+  background: white;
+}
+
+button.active {
+  background: black;
+  color: white;
+}
+.canvasWrapper {
+  position: relative;
+  width: 900px;
+  margin: auto;
+}
+
+#cursorLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 500px;
+  pointer-events: none;
+}
+
+.cursorTag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ccc;
+  transform: translate(10px, 10px);
+  white-space: nowrap;
+}
+
+.cursorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+

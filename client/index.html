@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <h2>Real-Time Collaborative Canvas</h2>
+
+<div class="topbar">
+  <div class="toolbar">
+    <label>Tool:</label>
+    <button id="brushBtn">Brush</button>
+    <button id="eraserBtn">Eraser</button>
+
+    <label>Color:</label>
+    <input type="color" id="colorPicker" value="#000000" />
+
+    <label>Size:</label>
+    <input type="range" id="sizePicker" min="1" max="30" value="5" />
+    <span id="sizeValue">5</span>
+
+    <button id="undoBtn">Undo</button>
+    <button id="redoBtn">Redo</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+
+  <div class="usersBox">
+    <h4>Online Users</h4>
+    <ul id="usersList"></ul>
+  </div>
+</div>
+
+<div class="canvasWrapper">
+  <div id="cursorLayer"></div>
+  <canvas id="board" width="900" height="500"></canvas>
+</div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="main.js"></script>
+
+  
+</body>
+</html>
