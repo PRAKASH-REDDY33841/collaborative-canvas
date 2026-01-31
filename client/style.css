@@ -104,3 +104,6 @@ button.active {
   border-radius: 50%;
 }
 
+canvas {
+  touch-action: none;
+}

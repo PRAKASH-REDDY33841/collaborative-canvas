@@ -87,9 +87,23 @@ socket.on("users:update", (users) => {
 // ---------------- CANVAS HELPERS ----------------
 function getCanvasPos(e) {
   const rect = canvas.getBoundingClientRect();
+
+  let clientX, clientY;
+
+  // Touch support
+  if (e.touches && e.touches.length > 0) {
+    clientX = e.touches[0].clientX;
+    clientY = e.touches[0].clientY;
+  }
+  // Pointer / Mouse support
+  else {
+    clientX = e.clientX;
+    clientY = e.clientY;
+  }
+
   return {
-    x: e.clientX - rect.left,
-    y: e.clientY - rect.top
+    x: clientX - rect.left,
+    y: clientY - rect.top
   };
 }
 
@@ -98,6 +112,7 @@ function drawLineSegment(p1, p2, color, size, toolType) {
   ctx.lineJoin = "round";
   ctx.lineWidth = size;
 
+  // ✅ Eraser draws white (canvas bg color)
   ctx.strokeStyle = toolType === "eraser" ? "#ffffff" : color;
 
   ctx.beginPath();
@@ -125,21 +140,13 @@ function rebuildCanvas() {
   strokes.forEach(drawStroke);
 }
 
-// ---------------- CURSOR SEND (EVEN WHEN NOT DRAWING) ----------------
-canvas.addEventListener("mousemove", (e) => {
-  const pos = getCanvasPos(e);
-
-  // throttle cursor sending
-  const now = Date.now();
-  if (now - lastCursorSentTime > 50) {
-    socket.emit("cursor:move", { x: pos.x, y: pos.y });
-    lastCursorSentTime = now;
-  }
-});
-
-// ---------------- DRAWING EVENTS (LOCAL USER) ----------------
-canvas.addEventListener("mousedown", (e) => {
+// ---------------- POINTER EVENTS (MOBILE + DESKTOP SUPPORT) ----------------
+canvas.addEventListener("pointerdown", (e) => {
   isDrawing = true;
+
+  // ✅ very important for touch + dragging outside canvas
+  canvas.setPointerCapture(e.pointerId);
+
   const pos = getCanvasPos(e);
 
   currentStroke = {
@@ -154,10 +161,17 @@ canvas.addEventListener("mousedown", (e) => {
   socket.emit("stroke:start", currentStroke);
 });
 
-canvas.addEventListener("mousemove", (e) => {
-  if (!isDrawing || !currentStroke) return;
-
+canvas.addEventListener("pointermove", (e) => {
   const pos = getCanvasPos(e);
+
+  // ✅ cursor send even when not drawing (throttle)
+  const now = Date.now();
+  if (now - lastCursorSentTime > 50) {
+    socket.emit("cursor:move", { x: pos.x, y: pos.y });
+    lastCursorSentTime = now;
+  }
+
+  if (!isDrawing || !currentStroke) return;
 
   const lastPoint = currentStroke.points[currentStroke.points.length - 1];
   const newPoint = { x: pos.x, y: pos.y };
@@ -181,7 +195,7 @@ canvas.addEventListener("mousemove", (e) => {
   });
 });
 
-canvas.addEventListener("mouseup", () => {
+canvas.addEventListener("pointerup", () => {
   if (!currentStroke) return;
 
   isDrawing = false;
@@ -195,7 +209,7 @@ canvas.addEventListener("mouseup", () => {
   currentStroke = null;
 });
 
-canvas.addEventListener("mouseleave", () => {
+canvas.addEventListener("pointercancel", () => {
   isDrawing = false;
   currentStroke = null;
 });
